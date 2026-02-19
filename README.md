@@ -1,6 +1,7 @@
-# Registration Form Application
+# Registration & Authentication Application
 
-A full-stack web application for user registration and login system with an admin dashboard, built using Node.js, Express.js, and MongoDB.
+A session-based authentication web application featuring user registration with personal details, secure login functionality, protected routes, and an admin dashboard with full user management capabilities (Create, Read, Update, Delete).
+
 
 ## 👤 Author
 
@@ -329,3 +330,4 @@ ISC License
 ## 📞 Support
 
 For issues or questions, please create an issue in the repository.
+
