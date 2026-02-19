@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    h1 {
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    button {
+      padding: 5px 10px;
+      margin: 2px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .edit { background-color: #007BFF; color: white; }
+    .delete { background-color: #dc3545; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+  <table id="userTable">
+    <thead>
+      <tr>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Address</th>
+        <th>Gender</th>
+        <th>DOB</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    async function loadUsers() {
+      const res = await fetch('/admin/users');
+      const users = await res.json();
+      const tbody = document.querySelector('#userTable tbody');
+      tbody.innerHTML = '';
+
+      users.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${u.fname}</td>
+          <td>${u.lname}</td>
+          <td>${u.email}</td>
+          <td>${u.address}</td>
+          <td>${u.gender}</td>
+          <td>${u.dob}</td>
+          <td>
+            <button class="edit" onclick="editUser('${u._id}', '${u.fname}', '${u.lname}', '${u.address}', '${u.dob}')">Edit</button>
+            <button class="delete" onclick="deleteUser('${u._id}')">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function deleteUser(id) {
+      if (confirm("Are you sure you want to delete this user?")) {
+        await fetch(`/admin/delete/${id}`, { method: 'DELETE' });
+        loadUsers();
+      }
+    }
+
+    async function editUser(id, fname, lname, address, dob) {
+      const newFname = prompt("Enter new First Name:", fname);
+      const newLname = prompt("Enter new Last Name:", lname);
+      const newAddress = prompt("Enter new Address:", address);
+      const newDob = prompt("Enter new DOB:", dob);
+
+      if (newFname && newLname && newAddress && newDob) {
+        await fetch(`/admin/update/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fname: newFname,
+            lname: newLname,
+            address: newAddress,
+            dob: newDob
+          })
+        });
+        loadUsers();
+      }
+    }
+
+    loadUsers();
+  </script>
+</body>
+</html>

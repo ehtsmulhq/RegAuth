@@ -1,0 +1,8 @@
+Create a Reg form
+-First Name
+-Last Name
+-Address(required)
+-Gender(Radio)
+-DoB
+-Email
+-Password
